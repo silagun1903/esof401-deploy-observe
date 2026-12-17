@@ -1,0 +1,6 @@
+apiVersion: 1
+providers:
+  - name: notes-dashboards
+    type: file
+    options:
+      path: /var/lib/grafana/dashboards   # folder mounted from ./grafana/dashboards

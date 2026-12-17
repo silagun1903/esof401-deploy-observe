@@ -1,0 +1,16 @@
+global:
+  scrape_interval: 5s        # how often Prometheus pulls metrics
+  evaluation_interval: 5s    # how often alert rules are checked
+
+rule_files:
+  - /etc/prometheus/alert_rules.yml
+
+scrape_configs:
+  - job_name: notes-app
+    metrics_path: /metrics   # the endpoint our Flask app exposes
+    static_configs:
+      - targets: ["app:5000"]   # service name + port inside the compose network
+
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]
