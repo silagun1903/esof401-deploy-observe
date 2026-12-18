@@ -22,3 +22,5 @@ HEALTHCHECK --interval=15s --timeout=3s --retries=3 \
 
 # one worker so the in-memory notes and the Prometheus counters stay consistent
 CMD ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "1", "--threads", "4", "app:app"]
+
+LABEL org.opencontainers.image.source="https://github.com/silagun1903/esof401-deploy-observe"
